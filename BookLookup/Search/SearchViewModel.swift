@@ -15,9 +15,14 @@ final class SearchViewModel {
     var books: [BookResult] = []
     var searchState: SearchState = .idle
 
+    var searchTrigger: SearchTrigger {
+        SearchTrigger(query: query, attempt: searchAttempt)
+    }
+
     // MARK: - Private Properties
     private let client = OpenLibraryClient()
     private let delay: Duration
+    private var searchAttempt = 0
 
     // MARK: - Init
     init(delay: Duration = .milliseconds(400)) {
@@ -50,5 +55,9 @@ final class SearchViewModel {
         } catch {
             searchState = .failed(error: error)
         }
+    }
+
+    func retry() {
+        searchAttempt += 1
     }
 }

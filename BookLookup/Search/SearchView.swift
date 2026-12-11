@@ -41,12 +41,10 @@ struct SearchView: View {
                 if let configuration = model.searchState.overlayConfiguration {
                     PulsingUnavailableView(
                         configuration: configuration,
-                        onAction: {
-                            await model.search()
-                        })
+                        onAction: model.retry )
                 }
             }
-            .task(id: model.query) {
+            .task(id: model.searchTrigger) {
                 await model.search()
             }
         }

@@ -10,7 +10,7 @@ import SwiftUI
 struct PulsingUnavailableView: View {
     // MARK: - Properties
     let configuration: OverlayViewConfiguration
-    let onAction: (() async -> Void)?
+    let onAction: (() -> Void)?
 
     // MARK: - View
     var body: some View {
@@ -24,9 +24,7 @@ struct PulsingUnavailableView: View {
         } actions: {
             if let onAction, let label = configuration.actionLabel {
                 Button(label) {
-                    Task {
-                        await onAction()
-                    }
+                    onAction()
                 }
             }
         }
