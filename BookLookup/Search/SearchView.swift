@@ -37,11 +37,20 @@ struct SearchView: View {
             }
             .navigationTitle("Book Lookup")
             .searchable(text: $model.query.searchTerm, prompt: "Title or author")
+            .refreshable { await model.refresh() }
+            .alert(
+                "Couldn't Refresh",
+                isPresented: $model.isShowingRefreshError
+            ) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text("Showing your last results. Check your connection and try again.")
+            }
             .overlay {
                 if let configuration = model.searchState.overlayConfiguration {
                     PulsingUnavailableView(
                         configuration: configuration,
-                        onAction: model.retry )
+                        onAction: model.retry)
                 }
             }
             .task(id: model.searchTrigger) {

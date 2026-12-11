@@ -14,6 +14,7 @@ final class SearchViewModel {
     var query = SearchQuery()
     var books: [BookResult] = []
     var searchState: SearchState = .idle
+    var isShowingRefreshError = false
 
     var searchTrigger: SearchTrigger {
         SearchTrigger(query: query, attempt: searchAttempt)
@@ -59,5 +60,36 @@ final class SearchViewModel {
 
     func retry() {
         searchAttempt += 1
+    }
+
+    func refresh() async {
+        guard !query.searchTerm.isBlank else { return }
+
+        let startingTrigger = searchTrigger
+
+        do {
+            // TODO: Refresh spinner is hidden while search is active (nav bar hidden).
+            // Uncomment to test that refresh() holds the pull for 2 s.
+            // try await Task.sleep(for: .seconds(2))
+            let newBooks = try await client.searchBooks(
+                matching: query.searchTerm,
+                limit: query.limit
+            )
+            guard searchTrigger == startingTrigger else { return }
+
+            books = newBooks
+
+            if books.isEmpty {
+                searchState = .noResults(term: query.searchTerm)
+            } else {
+                searchState = .results
+            }
+        } catch is CancellationError {
+            // Refresh was cancelled (the view went away).
+        } catch let error as URLError where error.code == .cancelled {
+            // Refresh was cancelled (the view went away).
+        } catch {
+            if searchTrigger == startingTrigger { isShowingRefreshError = true }
+        }
     }
 }
