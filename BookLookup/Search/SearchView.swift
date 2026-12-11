@@ -39,7 +39,11 @@ struct SearchView: View {
             .searchable(text: $model.query.searchTerm, prompt: "Title or author")
             .overlay {
                 if let configuration = model.searchState.overlayConfiguration {
-                    PulsingUnavailableView(configuration: configuration)
+                    PulsingUnavailableView(
+                        configuration: configuration,
+                        onAction: {
+                            await model.search()
+                        })
                 }
             }
             .task(id: model.query) {

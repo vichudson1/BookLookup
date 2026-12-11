@@ -10,4 +10,5 @@ struct OverlayViewConfiguration {
     let title: String
     let systemImage: SystemImage
     let description: String
+    let actionLabel: String?
 }

@@ -10,6 +10,7 @@ import SwiftUI
 struct PulsingUnavailableView: View {
     // MARK: - Properties
     let configuration: OverlayViewConfiguration
+    let onAction: (() async -> Void)?
 
     // MARK: - View
     var body: some View {
@@ -20,6 +21,14 @@ struct PulsingUnavailableView: View {
                     options: .repeat(.periodic(3, delay: 1.0)))
         } description: {
             Text(configuration.description)
+        } actions: {
+            if let onAction, let label = configuration.actionLabel {
+                Button(label) {
+                    Task {
+                        await onAction()
+                    }
+                }
+            }
         }
     }
 }
@@ -29,7 +38,9 @@ struct PulsingUnavailableView: View {
         configuration: OverlayViewConfiguration(
             title: "Sample",
             systemImage: .idle,
-            description: "Description"
-        )
+            description: "Description",
+            actionLabel: nil
+        ),
+        onAction: nil
     )
 }

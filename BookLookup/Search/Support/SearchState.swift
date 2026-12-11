@@ -22,22 +22,26 @@ extension SearchState {
             OverlayViewConfiguration(
                 title: "Search For Books",
                 systemImage: .idle,
-                description: "Search for books by title or author.")
+                description: "Search for books by title or author.",
+                actionLabel: nil)
         case .loading:
             OverlayViewConfiguration(
                 title: "Searching For Books",
                 systemImage: .loading,
-                description: "Searching for books.")
+                description: "Searching for books.",
+                actionLabel: nil)
         case .noResults(let term):
             OverlayViewConfiguration(
                 title: "No Matches Found",
                 systemImage: .emptySearch,
-                description: "No books match \"\(term)\"")
+                description: "No books match \"\(term)\"",
+                actionLabel: nil)
         case .failed(let error):
             OverlayViewConfiguration(
                 title: "Couldn't Load Results",
                 systemImage: .error,
-                description: error.localizedDescription)
+                description: error.localizedDescription,
+                actionLabel: "Try Again")
         case .results:
             nil
         }
