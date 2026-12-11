@@ -26,12 +26,12 @@ final class SearchViewModel {
 
     // MARK: - Methods
     func search() async {
+        books = []
+        guard !query.searchTerm.isBlank else {
+            searchState = .idle
+            return
+        }
         do {
-            books = []
-            guard !query.searchTerm.isBlank else {
-                searchState = .idle
-                return
-            }
             searchState = .loading
             try await Task.sleep(for: delay)
             books = try await client.searchBooks(
