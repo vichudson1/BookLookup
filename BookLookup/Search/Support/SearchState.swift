@@ -15,6 +15,18 @@ enum SearchState {
     case results(term: String)
 }
 
+// MARK: - Init from Results
+extension SearchState {
+    init(books: [BookResult], term: String) {
+        if books.isEmpty {
+            self = .noResults(term: term)
+        } else {
+            self = .results(term: term)
+        }
+    }
+}
+
+// MARK: - Overlay
 extension SearchState {
     var overlayConfiguration: OverlayViewConfiguration? {
         switch self {

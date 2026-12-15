@@ -51,11 +51,7 @@ final class SearchViewModel {
                 matching: query.searchTerm,
                 limit: query.limit
             )
-            if books.isEmpty {
-                searchState = .noResults(term: query.searchTerm)
-            } else {
-                searchState = .results(term: query.searchTerm)
-            }
+            searchState = SearchState(books: books, term: query.searchTerm)
         } catch is CancellationError {
             // Query was changed
         } catch let error as URLError where error.code == .cancelled {
@@ -83,11 +79,7 @@ final class SearchViewModel {
 
             books = newBooks
 
-            if books.isEmpty {
-                searchState = .noResults(term: query.searchTerm)
-            } else {
-                searchState = .results(term: query.searchTerm)
-            }
+            searchState = SearchState(books: books, term: query.searchTerm)
         } catch is CancellationError {
             // Refresh was cancelled (the view went away).
         } catch let error as URLError where error.code == .cancelled {
