@@ -20,6 +20,13 @@ final class SearchViewModel {
         SearchTrigger(query: query, attempt: searchAttempt)
     }
 
+    var resultsHeader: String? {
+        guard case .results(let term) = searchState else {
+            return nil
+        }
+        return "Results for \"\(term.trimmed)\""
+    }
+
     // MARK: - Private Properties
     private let client = OpenLibraryClient()
     private let delay: Duration
@@ -47,7 +54,7 @@ final class SearchViewModel {
             if books.isEmpty {
                 searchState = .noResults(term: query.searchTerm)
             } else {
-                searchState = .results
+                searchState = .results(term: query.searchTerm)
             }
         } catch is CancellationError {
             // Query was changed
@@ -79,7 +86,7 @@ final class SearchViewModel {
             if books.isEmpty {
                 searchState = .noResults(term: query.searchTerm)
             } else {
-                searchState = .results
+                searchState = .results(term: query.searchTerm)
             }
         } catch is CancellationError {
             // Refresh was cancelled (the view went away).

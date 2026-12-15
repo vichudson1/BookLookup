@@ -12,7 +12,7 @@ enum SearchState {
     case loading
     case noResults(term: String)
     case failed(error: Error)
-    case results
+    case results(term: String)
 }
 
 extension SearchState {

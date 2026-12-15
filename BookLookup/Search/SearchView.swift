@@ -26,12 +26,14 @@ struct SearchView: View {
                     .pickerStyle(.segmented)
                 }
 
-                Section("Results") {
-                    ForEach(model.books) { book in
-                        VStack(alignment: .leading) {
-                            Text(book.title)
-                            Text(book.authorNames?.joined(separator: ", ") ?? "")
-                                .foregroundStyle(.secondary)
+                if let header = model.resultsHeader {
+                    Section(header) {
+                        ForEach(model.books) { book in
+                            VStack(alignment: .leading) {
+                                Text(book.title)
+                                Text(book.authorNames?.joined(separator: ", ") ?? "")
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
                 }
