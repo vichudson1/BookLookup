@@ -10,6 +10,7 @@ import SwiftUI
 struct SearchView: View {
     // MARK: - @State properties
     @State private var model = SearchViewModel()
+    @State private var isSearchActive = false
 
     // MARK: - View Body
     var body: some View {
@@ -36,13 +37,18 @@ struct SearchView: View {
                 }
             }
             .navigationTitle("Book Lookup")
-            .searchable(text: $model.query.searchTerm, prompt: "Title or author")
+            .searchable(
+                text: $model.query.searchTerm,
+                isPresented: $isSearchActive,
+                prompt: "Title or author"
+            )
+            .onSubmit(of: .search) { isSearchActive = false }
             .refreshable { await model.refresh() }
             .alert(
                 "Couldn't Refresh",
                 isPresented: $model.isShowingRefreshError
             ) {
-                Button("OK", role: .cancel) { }
+                Button("OK", role: .cancel) {}
             } message: {
                 Text("Showing your last results. Check your connection and try again.")
             }

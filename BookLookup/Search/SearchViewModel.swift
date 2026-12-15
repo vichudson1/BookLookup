@@ -68,9 +68,6 @@ final class SearchViewModel {
         let startingTrigger = searchTrigger
 
         do {
-            // TODO: Refresh spinner is hidden while search is active (nav bar hidden).
-            // Uncomment to test that refresh() holds the pull for 2 s.
-            // try await Task.sleep(for: .seconds(2))
             let newBooks = try await client.searchBooks(
                 matching: query.searchTerm,
                 limit: query.limit
