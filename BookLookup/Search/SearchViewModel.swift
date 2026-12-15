@@ -57,7 +57,7 @@ final class SearchViewModel {
         } catch let error as URLError where error.code == .cancelled {
             // Request cancelled by new query
         } catch {
-            searchState = .failed(error: error)
+            searchState = .failed(reason: ErrorReason(error: error))
         }
     }
 

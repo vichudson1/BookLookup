@@ -7,11 +7,11 @@
 
 import Foundation
 
-enum SearchState {
+enum SearchState: Equatable {
     case idle
     case loading
     case noResults(term: String)
-    case failed(error: Error)
+    case failed(reason: ErrorReason)
     case results(term: String)
 }
 
@@ -48,11 +48,11 @@ extension SearchState {
                 systemImage: .emptySearch,
                 description: "No books match \"\(term)\"",
                 actionLabel: nil)
-        case .failed(let error):
+        case .failed(let reason):
             OverlayViewConfiguration(
-                title: "Couldn't Load Results",
-                systemImage: .error,
-                description: error.localizedDescription,
+                title: reason.displayConfig.title,
+                systemImage: reason.displayConfig.symbol,
+                description: reason.displayConfig.message,
                 actionLabel: "Try Again")
         case .results:
             nil
